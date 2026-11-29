@@ -107,3 +107,7 @@ make down
 ```
 
 For Kubernetes, `make k8s-down` deletes the dedicated kind cluster and its demo data.
+
+## License
+
+Licensed under the [MIT License](LICENSE).
