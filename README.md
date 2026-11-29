@@ -16,17 +16,18 @@ A FastAPI document service that keeps accepting writes during a RabbitMQ outage.
 
 ## Quick start
 
-Requirements: Docker with Compose v2, Make and a POSIX shell. No host Python installation is required.
+Requirements: Git, Docker with Compose v2, Make and a POSIX shell. Docker provides the Python environment.
 
 ```sh
+git clone https://github.com/alex-coch/document-events-outbox.git
+cd document-events-outbox
 make up
 make test
 make demo-broker-outage
 make demo-redelivery
-make down
 ```
 
-Run one experiment at a time in this dedicated stack. Each creates a new document, checks its own event ID, and restores the stopped services. Compose serves the API and interactive docs at [localhost:18080/docs](http://localhost:18080/docs). Set `OUTBOX_PORT` to select another host port. The Compose password is for local development. PostgreSQL and RabbitMQ have no published ports.
+Run one experiment at a time in this dedicated stack. Each creates a new document, checks its own event ID, and restores the stopped services. Compose serves the API and interactive docs at [localhost:18080/docs](http://localhost:18080/docs). Set `OUTBOX_PORT` to select another host port. The Compose password is for local development. PostgreSQL and RabbitMQ have no published ports. See [Tests and cleanup](#tests-and-cleanup) to stop the stack when you finish.
 
 ## How the service works
 
@@ -99,4 +100,10 @@ The PostgreSQL integration suite forces an outbox insert failure and checks docu
 
 GitHub Actions runs the tests and both failure demos in separate Docker Compose and Kubernetes (kind) workflows on pull requests targeting `main` and pushes to `main`.
 
-`make down` stops Compose and preserves named volumes. `make k8s-down` deletes the dedicated kind cluster and its demo data.
+Stop the Docker Compose stack when you finish. This preserves its named volumes.
+
+```sh
+make down
+```
+
+For Kubernetes, `make k8s-down` deletes the dedicated kind cluster and its demo data.
